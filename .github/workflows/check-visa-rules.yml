@@ -1,0 +1,45 @@
+name: Weekly Visa Rules Watchdog
+
+on:
+  schedule:
+    # Every Monday at 06:00 UTC (11:30 AM IST)
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  check-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check official IRCC, EU ETIAS/EES, and USCIS pages
+        run: python scripts/check_visa_rules.py
+      - name: Commit updated snapshot if changed
+        run: |
+          if [ -n "$(git status --porcelain data/rules_snapshot.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add data/rules_snapshot.json
+            git commit -m "chore: update visa rules watchdog snapshot [skip ci]"
+            git push
+          fi
+      - name: Open GitHub Issue if rule changes detected
+        if: ${{ hashFiles('data/rules_diff_report.md') != '' }}
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('data/rules_diff_report.md', 'utf8');
+            const date = new Date().toISOString().slice(0, 10);
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `Visa Rule Update Check (${date})`,
+              body
+            });

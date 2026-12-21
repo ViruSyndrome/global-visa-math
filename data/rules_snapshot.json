@@ -24,7 +24,7 @@
     ],
     "digest": "2d26583333ec3851",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/changes.html",
-    "checked_at": "2026-12-14T06:15:29.666041+00:00"
+    "checked_at": "2026-12-21T06:11:33.127159+00:00"
   },
   "ircc_crs_criteria": {
     "title": "Express Entry: Comprehensive Ranking System (CRS) criteria - Canada.ca",
@@ -56,7 +56,7 @@
     ],
     "digest": "b02502af60fb37f3",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/crs-criteria.html",
-    "checked_at": "2026-12-14T06:15:31.946317+00:00"
+    "checked_at": "2026-12-21T06:11:35.210879+00:00"
   },
   "eu_etias_launch": {
     "title": "European Union - EES / ETIAS",
@@ -64,7 +64,7 @@
     "headings": [],
     "digest": "09e8c0b73aad1d54",
     "url": "https://travel-europe.europa.eu/etias_en",
-    "checked_at": "2026-12-14T06:15:32.827504+00:00"
+    "checked_at": "2026-12-21T06:11:36.037062+00:00"
   },
   "eu_ees_launch": {
     "title": "European Union - EES / ETIAS",
@@ -72,7 +72,7 @@
     "headings": [],
     "digest": "09e8c0b73aad1d54",
     "url": "https://travel-europe.europa.eu/ees_en",
-    "checked_at": "2026-12-14T06:15:33.603287+00:00"
+    "checked_at": "2026-12-21T06:11:36.780373+00:00"
   },
   "uscis_i90": {
     "title": "Application to Replace Permanent Resident Card (Green Card) | USCIS",
@@ -106,6 +106,6 @@
     ],
     "digest": "c3b7b11419a572f0",
     "url": "https://www.uscis.gov/i-90",
-    "checked_at": "2026-12-14T06:15:33.751157+00:00"
+    "checked_at": "2026-12-21T06:11:37.044020+00:00"
   }
 }
